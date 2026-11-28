@@ -1,0 +1,18 @@
+{
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_file": "prompt.md",
+  "prompt_stage": 2,
+  "kc_k": 15,
+  "mc_k": 20,
+  "version": "v2",
+  "option_table_run": null,
+  "knowledge": [
+    "유리수의 덧셈과 뺄셈의 혼합계산",
+    "정수와 유리수의 대소 관계"
+  ],
+  "supplement": 1,
+  "repeat": 2,
+  "limit": 0,
+  "workers": 8
+}
