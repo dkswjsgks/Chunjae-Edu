@@ -1,0 +1,74 @@
+{
+  "inputs": {
+    "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+    "q_matrices_for_common_items": {
+      "baseline": "Q/qmat_baseline.csv",
+      "zeroshot": "Q/qmat_zeroshot.csv",
+      "fewshot": "Q/qmat_fewshot.csv",
+      "cot": "Q/qmat_cot.csv"
+    },
+    "baseline_q_features": [
+      "유리수의 덧셈과 뺄셈의 혼합계산",
+      "1. 정수와 유리수의 덧셈과 뺄셈의 혼합 계산",
+      "2. 괄호가 없는 식의 덧셈과 뺄셈",
+      "3. 어떤 수보다 ~만큼 큰 수, 작은 수",
+      "4. ㅁ 안에 알맞은 수 구하기",
+      "5. 정수와 유리수의 덧셈과 뺄셈에 대한 기타 여러 분야의 활용"
+    ],
+    "baseline_knowledge_feature_is_constant_one": true
+  },
+  "counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194,
+    "eligible_split_students": 194,
+    "evaluation_correct": 430,
+    "evaluation_incorrect": 338
+  },
+  "expected_counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194
+  },
+  "count_differences": {},
+  "metrics": {
+    "auc": 0.6337071693958993,
+    "rmse": 0.485858411607322,
+    "logloss": 0.6644007421157748,
+    "aic": 4784.203773883782,
+    "bic": 9515.484514913616
+  },
+  "afm_settings": {
+    "models": 1,
+    "features": [
+      "student_id one-hot",
+      "baseline Q values",
+      "log1p(earlier practice count) multiplied by current Q"
+    ],
+    "regularization": "L2 (scikit-learn LogisticRegression default)",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 300,
+    "fit_intercept": true,
+    "training_practice_history": "training responses with strictly earlier timestamps only; same-time ties excluded",
+    "evaluation_practice_history": "training history strictly before each student's first evaluation timestamp; evaluation responses never added"
+  },
+  "execution_seconds": 0.267,
+  "checks": {
+    "train_test_attempt_id_overlap": 0,
+    "all_evaluation_students_have_earlier_training": true,
+    "evaluation_prediction_rows_match_test_attempts": true,
+    "evaluation_probabilities_finite_and_in_range": true
+  },
+  "information_criteria_method": {
+    "data": "training split",
+    "log_likelihood": -1601.1018869418908,
+    "observations": 2926,
+    "nominal_parameter_count": 791,
+    "caveat": "AIC/BIC are nominal-count approximations because the fitted logistic regression uses L2 regularization."
+  }
+}

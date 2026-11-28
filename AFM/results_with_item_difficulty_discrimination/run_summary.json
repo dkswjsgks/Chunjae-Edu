@@ -1,0 +1,587 @@
+{
+  "q_matrices": [
+    "baseline",
+    "zeroshot",
+    "fewshot",
+    "cot"
+  ],
+  "frozen_split": "AFM/results/baseline/attempt_split.csv",
+  "item_metadata": "분석 데이터/문항.csv",
+  "common_item_count": 164,
+  "item_attribute_encoding": "one-hot categorical labels for difficulty_label and discrimination_label",
+  "afm_settings": {
+    "regularization": "L2 (default)",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 300,
+    "fit_intercept": true,
+    "item_features_added": true
+  },
+  "model_summaries": {
+    "baseline": {
+      "inputs": {
+        "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+        "q_matrix": "Q/qmat_baseline.csv",
+        "item_metadata": "분석 데이터/문항.csv",
+        "frozen_split": "AFM/results/baseline/attempt_split.csv"
+      },
+      "counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194,
+        "evaluation_correct": 430,
+        "evaluation_incorrect": 338
+      },
+      "q_features": [
+        "유리수의 덧셈과 뺄셈의 혼합계산",
+        "1. 정수와 유리수의 덧셈과 뺄셈의 혼합 계산",
+        "2. 괄호가 없는 식의 덧셈과 뺄셈",
+        "3. 어떤 수보다 ~만큼 큰 수, 작은 수",
+        "4. ㅁ 안에 알맞은 수 구하기",
+        "5. 정수와 유리수의 덧셈과 뺄셈에 대한 기타 여러 분야의 활용"
+      ],
+      "item_attribute_features": {
+        "encoding": "one-hot categorical labels; no ordinal spacing assumed",
+        "difficulty_categories": [
+          "easy",
+          "hard",
+          "medium"
+        ],
+        "discrimination_categories": [
+          "high",
+          "low",
+          "moderate",
+          "none"
+        ],
+        "feature_columns": [
+          "difficulty_easy",
+          "difficulty_hard",
+          "difficulty_medium",
+          "discrimination_high",
+          "discrimination_low",
+          "discrimination_moderate",
+          "discrimination_none"
+        ],
+        "feature_count": 7,
+        "items_with_complete_labels": 164
+      },
+      "metrics": {
+        "auc": 0.7322037979909178,
+        "rmse": 0.45703611961126084,
+        "logloss": 0.6059404977564857,
+        "aic": 4484.07199967311,
+        "bic": 9257.222481774006
+      },
+      "information_criteria_method": {
+        "data": "training split",
+        "log_likelihood": -1444.0359998365552,
+        "observations": 2926,
+        "nominal_parameter_count": 798,
+        "caveat": "AIC/BIC are nominal-count approximations because the fitted logistic regression uses L2 regularization."
+      },
+      "afm_settings": {
+        "models": 1,
+        "features": [
+          "student_id one-hot",
+          "baseline Q values",
+          "log1p(earlier practice count) multiplied by current Q",
+          "difficulty_label one-hot",
+          "discrimination_label one-hot"
+        ],
+        "regularization": "L2 (scikit-learn LogisticRegression default)",
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 300,
+        "fit_intercept": true,
+        "training_practice_history": "training responses with strictly earlier timestamps only; same-time ties excluded",
+        "evaluation_practice_history": "training history strictly before each student's first evaluation timestamp; evaluation responses never added"
+      },
+      "item_attribute_coefficients": {
+        "item_attribute:difficulty_easy": 1.1258158832550287,
+        "item_attribute:difficulty_hard": -1.0419682962040262,
+        "item_attribute:difficulty_medium": -0.04310358443593135,
+        "item_attribute:discrimination_high": -0.2026032799320908,
+        "item_attribute:discrimination_low": 0.19595391430006834,
+        "item_attribute:discrimination_moderate": 0.05528761650894029,
+        "item_attribute:discrimination_none": -0.007894248261845656
+      },
+      "execution_seconds": 0.139,
+      "checks": {
+        "train_test_attempt_id_overlap": 0,
+        "all_evaluation_students_have_earlier_training": true,
+        "item_attributes_complete_for_all_common_items": true,
+        "evaluation_prediction_rows_match_test_attempts": true,
+        "evaluation_probabilities_finite_and_in_range": true
+      },
+      "previous_afm_prediction_comparison": {
+        "file_found": true,
+        "attempt_ids_match": true,
+        "y_true_match": true,
+        "path": "AFM/results/baseline/evaluation_predictions.csv"
+      },
+      "expected_counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194
+      }
+    },
+    "zeroshot": {
+      "inputs": {
+        "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+        "q_matrix": "Q/qmat_zeroshot.csv",
+        "item_metadata": "분석 데이터/문항.csv",
+        "frozen_split": "AFM/results/baseline/attempt_split.csv"
+      },
+      "counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194,
+        "evaluation_correct": 430,
+        "evaluation_incorrect": 338
+      },
+      "q_features": [
+        "KC-E226",
+        "KC-E234",
+        "KC-E246",
+        "KC-E247",
+        "KC-E248",
+        "KC-E252",
+        "KC-E255",
+        "KC-E256",
+        "KC-E261",
+        "KC-E262",
+        "KC-E264",
+        "KC-E283",
+        "KC-E284",
+        "KC-E29",
+        "KC-E3115",
+        "KC-E3124",
+        "KC-E3137",
+        "KC-E3194",
+        "KC-E3325",
+        "KC-E3778",
+        "KC-E3784",
+        "KC-E3786",
+        "KC-E3817",
+        "KC-E3849",
+        "KC-E3882",
+        "KC-E411",
+        "KC-E423",
+        "KC-E424",
+        "KC-E425",
+        "KC-E426",
+        "KC-E427",
+        "KC-E432",
+        "KC-E433",
+        "KC-E435",
+        "KC-E448",
+        "KC-E451",
+        "KC-E455",
+        "KC-E457",
+        "KC-E87"
+      ],
+      "item_attribute_features": {
+        "encoding": "one-hot categorical labels; no ordinal spacing assumed",
+        "difficulty_categories": [
+          "easy",
+          "hard",
+          "medium"
+        ],
+        "discrimination_categories": [
+          "high",
+          "low",
+          "moderate",
+          "none"
+        ],
+        "feature_columns": [
+          "difficulty_easy",
+          "difficulty_hard",
+          "difficulty_medium",
+          "discrimination_high",
+          "discrimination_low",
+          "discrimination_moderate",
+          "discrimination_none"
+        ],
+        "feature_count": 7,
+        "items_with_complete_labels": 164
+      },
+      "metrics": {
+        "auc": 0.7286947846429064,
+        "rmse": 0.4597540711657247,
+        "logloss": 0.6124267656557992,
+        "aic": 4570.137432986413,
+        "bic": 9738.059759471595
+      },
+      "information_criteria_method": {
+        "data": "training split",
+        "log_likelihood": -1421.0687164932065,
+        "observations": 2926,
+        "nominal_parameter_count": 864,
+        "caveat": "AIC/BIC are nominal-count approximations because the fitted logistic regression uses L2 regularization."
+      },
+      "afm_settings": {
+        "models": 1,
+        "features": [
+          "student_id one-hot",
+          "zeroshot Q values",
+          "log1p(earlier practice count) multiplied by current Q",
+          "difficulty_label one-hot",
+          "discrimination_label one-hot"
+        ],
+        "regularization": "L2 (scikit-learn LogisticRegression default)",
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 300,
+        "fit_intercept": true,
+        "training_practice_history": "training responses with strictly earlier timestamps only; same-time ties excluded",
+        "evaluation_practice_history": "training history strictly before each student's first evaluation timestamp; evaluation responses never added"
+      },
+      "item_attribute_coefficients": {
+        "item_attribute:difficulty_easy": 1.014727902546696,
+        "item_attribute:difficulty_hard": -0.884615909271048,
+        "item_attribute:difficulty_medium": -0.05028015591262138,
+        "item_attribute:discrimination_high": -0.09913155234661923,
+        "item_attribute:discrimination_low": 0.18414428638991054,
+        "item_attribute:discrimination_moderate": -0.06524508145878277,
+        "item_attribute:discrimination_none": 0.06006418477852851
+      },
+      "execution_seconds": 0.12,
+      "checks": {
+        "train_test_attempt_id_overlap": 0,
+        "all_evaluation_students_have_earlier_training": true,
+        "item_attributes_complete_for_all_common_items": true,
+        "evaluation_prediction_rows_match_test_attempts": true,
+        "evaluation_probabilities_finite_and_in_range": true
+      },
+      "previous_afm_prediction_comparison": {
+        "file_found": true,
+        "attempt_ids_match": true,
+        "y_true_match": true,
+        "path": "AFM/results/zeroshot/evaluation_predictions.csv"
+      },
+      "expected_counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194
+      }
+    },
+    "fewshot": {
+      "inputs": {
+        "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+        "q_matrix": "Q/qmat_fewshot.csv",
+        "item_metadata": "분석 데이터/문항.csv",
+        "frozen_split": "AFM/results/baseline/attempt_split.csv"
+      },
+      "counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194,
+        "evaluation_correct": 430,
+        "evaluation_incorrect": 338
+      },
+      "q_features": [
+        "KC-E1103",
+        "KC-E226",
+        "KC-E234",
+        "KC-E239",
+        "KC-E245",
+        "KC-E246",
+        "KC-E247",
+        "KC-E248",
+        "KC-E252",
+        "KC-E255",
+        "KC-E256",
+        "KC-E261",
+        "KC-E262",
+        "KC-E264",
+        "KC-E283",
+        "KC-E284",
+        "KC-E296",
+        "KC-E301",
+        "KC-E3115",
+        "KC-E3124",
+        "KC-E3137",
+        "KC-E3194",
+        "KC-E3206",
+        "KC-E3241",
+        "KC-E3325",
+        "KC-E3327",
+        "KC-E3774",
+        "KC-E3778",
+        "KC-E3784",
+        "KC-E3817",
+        "KC-E3849",
+        "KC-E411",
+        "KC-E423",
+        "KC-E424",
+        "KC-E425",
+        "KC-E426",
+        "KC-E427",
+        "KC-E430",
+        "KC-E432",
+        "KC-E434",
+        "KC-E435",
+        "KC-E447",
+        "KC-E448",
+        "KC-E451",
+        "KC-E455",
+        "KC-E457",
+        "KC-E80",
+        "KC-E87"
+      ],
+      "item_attribute_features": {
+        "encoding": "one-hot categorical labels; no ordinal spacing assumed",
+        "difficulty_categories": [
+          "easy",
+          "hard",
+          "medium"
+        ],
+        "discrimination_categories": [
+          "high",
+          "low",
+          "moderate",
+          "none"
+        ],
+        "feature_columns": [
+          "difficulty_easy",
+          "difficulty_hard",
+          "difficulty_medium",
+          "discrimination_high",
+          "discrimination_low",
+          "discrimination_moderate",
+          "discrimination_none"
+        ],
+        "feature_count": 7,
+        "items_with_complete_labels": 164
+      },
+      "metrics": {
+        "auc": 0.7334285124535571,
+        "rmse": 0.458363367362157,
+        "logloss": 0.6092635232472378,
+        "aic": 4597.089091972013,
+        "bic": 9872.676466925634
+      },
+      "information_criteria_method": {
+        "data": "training split",
+        "log_likelihood": -1416.5445459860066,
+        "observations": 2926,
+        "nominal_parameter_count": 882,
+        "caveat": "AIC/BIC are nominal-count approximations because the fitted logistic regression uses L2 regularization."
+      },
+      "afm_settings": {
+        "models": 1,
+        "features": [
+          "student_id one-hot",
+          "fewshot Q values",
+          "log1p(earlier practice count) multiplied by current Q",
+          "difficulty_label one-hot",
+          "discrimination_label one-hot"
+        ],
+        "regularization": "L2 (scikit-learn LogisticRegression default)",
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 300,
+        "fit_intercept": true,
+        "training_practice_history": "training responses with strictly earlier timestamps only; same-time ties excluded",
+        "evaluation_practice_history": "training history strictly before each student's first evaluation timestamp; evaluation responses never added"
+      },
+      "item_attribute_coefficients": {
+        "item_attribute:difficulty_easy": 0.9966072916098264,
+        "item_attribute:difficulty_hard": -0.9130940889756763,
+        "item_attribute:difficulty_medium": -0.022752987790457074,
+        "item_attribute:discrimination_high": -0.3231096482323587,
+        "item_attribute:discrimination_low": 0.25410820547022483,
+        "item_attribute:discrimination_moderate": 0.07943245131049283,
+        "item_attribute:discrimination_none": 0.05032920629533226
+      },
+      "execution_seconds": 0.105,
+      "checks": {
+        "train_test_attempt_id_overlap": 0,
+        "all_evaluation_students_have_earlier_training": true,
+        "item_attributes_complete_for_all_common_items": true,
+        "evaluation_prediction_rows_match_test_attempts": true,
+        "evaluation_probabilities_finite_and_in_range": true
+      },
+      "previous_afm_prediction_comparison": {
+        "file_found": true,
+        "attempt_ids_match": true,
+        "y_true_match": true,
+        "path": "AFM/results/fewshot/evaluation_predictions.csv"
+      },
+      "expected_counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194
+      }
+    },
+    "cot": {
+      "inputs": {
+        "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+        "q_matrix": "Q/qmat_cot.csv",
+        "item_metadata": "분석 데이터/문항.csv",
+        "frozen_split": "AFM/results/baseline/attempt_split.csv"
+      },
+      "counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194,
+        "evaluation_correct": 430,
+        "evaluation_incorrect": 338
+      },
+      "q_features": [
+        "KC-E1099",
+        "KC-E1103",
+        "KC-E234",
+        "KC-E246",
+        "KC-E247",
+        "KC-E248",
+        "KC-E252",
+        "KC-E255",
+        "KC-E256",
+        "KC-E261",
+        "KC-E264",
+        "KC-E274",
+        "KC-E283",
+        "KC-E296",
+        "KC-E301",
+        "KC-E3115",
+        "KC-E3124",
+        "KC-E3137",
+        "KC-E3194",
+        "KC-E3206",
+        "KC-E3241",
+        "KC-E3325",
+        "KC-E3328",
+        "KC-E3599",
+        "KC-E362",
+        "KC-E365",
+        "KC-E366",
+        "KC-E3774",
+        "KC-E3778",
+        "KC-E3784",
+        "KC-E3817",
+        "KC-E3849",
+        "KC-E410",
+        "KC-E411",
+        "KC-E424",
+        "KC-E425",
+        "KC-E426",
+        "KC-E427",
+        "KC-E430",
+        "KC-E432",
+        "KC-E433",
+        "KC-E434",
+        "KC-E435",
+        "KC-E441",
+        "KC-E447",
+        "KC-E448",
+        "KC-E455",
+        "KC-E457",
+        "KC-E80",
+        "KC-E87",
+        "KC-E91",
+        "KC-E92"
+      ],
+      "item_attribute_features": {
+        "encoding": "one-hot categorical labels; no ordinal spacing assumed",
+        "difficulty_categories": [
+          "easy",
+          "hard",
+          "medium"
+        ],
+        "discrimination_categories": [
+          "high",
+          "low",
+          "moderate",
+          "none"
+        ],
+        "feature_columns": [
+          "difficulty_easy",
+          "difficulty_hard",
+          "difficulty_medium",
+          "discrimination_high",
+          "discrimination_low",
+          "discrimination_moderate",
+          "discrimination_none"
+        ],
+        "feature_count": 7,
+        "items_with_complete_labels": 164
+      },
+      "metrics": {
+        "auc": 0.7226503371404982,
+        "rmse": 0.4626233632205031,
+        "logloss": 0.617574609405769,
+        "aic": 4612.149528607838,
+        "bic": 9935.5880362141
+      },
+      "information_criteria_method": {
+        "data": "training split",
+        "log_likelihood": -1416.074764303919,
+        "observations": 2926,
+        "nominal_parameter_count": 890,
+        "caveat": "AIC/BIC are nominal-count approximations because the fitted logistic regression uses L2 regularization."
+      },
+      "afm_settings": {
+        "models": 1,
+        "features": [
+          "student_id one-hot",
+          "cot Q values",
+          "log1p(earlier practice count) multiplied by current Q",
+          "difficulty_label one-hot",
+          "discrimination_label one-hot"
+        ],
+        "regularization": "L2 (scikit-learn LogisticRegression default)",
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 300,
+        "fit_intercept": true,
+        "training_practice_history": "training responses with strictly earlier timestamps only; same-time ties excluded",
+        "evaluation_practice_history": "training history strictly before each student's first evaluation timestamp; evaluation responses never added"
+      },
+      "item_attribute_coefficients": {
+        "item_attribute:difficulty_easy": 1.0365093132495926,
+        "item_attribute:difficulty_hard": -0.8982926025719682,
+        "item_attribute:difficulty_medium": -0.04886850309168728,
+        "item_attribute:discrimination_high": -0.11972852140548158,
+        "item_attribute:discrimination_low": 0.21254307284562313,
+        "item_attribute:discrimination_moderate": 0.01652437917179518,
+        "item_attribute:discrimination_none": -0.019990723025998455
+      },
+      "execution_seconds": 0.107,
+      "checks": {
+        "train_test_attempt_id_overlap": 0,
+        "all_evaluation_students_have_earlier_training": true,
+        "item_attributes_complete_for_all_common_items": true,
+        "evaluation_prediction_rows_match_test_attempts": true,
+        "evaluation_probabilities_finite_and_in_range": true
+      },
+      "previous_afm_prediction_comparison": {
+        "file_found": true,
+        "attempt_ids_match": true,
+        "y_true_match": true,
+        "path": "AFM/results/cot/evaluation_predictions.csv"
+      },
+      "expected_counts": {
+        "common_items": 164,
+        "valid_attempts": 3694,
+        "train_attempts": 2926,
+        "test_attempts": 768,
+        "test_students": 194
+      }
+    }
+  }
+}
