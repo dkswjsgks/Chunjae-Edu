@@ -1,0 +1,109 @@
+{
+  "inputs": {
+    "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+    "q_model": "zeroshot",
+    "q_matrix": "Q/qmat_zeroshot.csv",
+    "frozen_split": "AFM/results/baseline/attempt_split.csv",
+    "q_matrices_for_common_items": {
+      "baseline": "Q/qmat_baseline.csv",
+      "zeroshot": "Q/qmat_zeroshot.csv",
+      "fewshot": "Q/qmat_fewshot.csv",
+      "cot": "Q/qmat_cot.csv"
+    },
+    "q_features": [
+      "KC-E226",
+      "KC-E234",
+      "KC-E246",
+      "KC-E247",
+      "KC-E248",
+      "KC-E252",
+      "KC-E255",
+      "KC-E256",
+      "KC-E261",
+      "KC-E262",
+      "KC-E264",
+      "KC-E283",
+      "KC-E284",
+      "KC-E29",
+      "KC-E3115",
+      "KC-E3124",
+      "KC-E3137",
+      "KC-E3194",
+      "KC-E3325",
+      "KC-E3778",
+      "KC-E3784",
+      "KC-E3786",
+      "KC-E3817",
+      "KC-E3849",
+      "KC-E3882",
+      "KC-E411",
+      "KC-E423",
+      "KC-E424",
+      "KC-E425",
+      "KC-E426",
+      "KC-E427",
+      "KC-E432",
+      "KC-E433",
+      "KC-E435",
+      "KC-E448",
+      "KC-E451",
+      "KC-E455",
+      "KC-E457",
+      "KC-E87"
+    ]
+  },
+  "counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194,
+    "eligible_split_students": 194,
+    "evaluation_correct": 430,
+    "evaluation_incorrect": 338
+  },
+  "expected_counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194
+  },
+  "count_differences": {},
+  "metrics": {
+    "auc": 0.6867483142975093,
+    "rmse": 0.4730530946033955,
+    "logloss": 0.6386127233988816,
+    "aic": 4718.782859741925,
+    "bic": 9844.835445156044
+  },
+  "information_criteria_method": {
+    "data": "training split",
+    "log_likelihood": -1502.3914298709624,
+    "observations": 2926,
+    "nominal_parameter_count": 857,
+    "caveat": "AIC/BIC are nominal-count approximations because the fitted logistic regression uses L2 regularization."
+  },
+  "afm_settings": {
+    "models": 1,
+    "features": [
+      "student_id one-hot",
+      "zeroshot Q values",
+      "log1p(earlier practice count) multiplied by current Q"
+    ],
+    "regularization": "L2 (scikit-learn LogisticRegression default)",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 300,
+    "fit_intercept": true,
+    "training_practice_history": "training responses with strictly earlier timestamps only; same-time ties excluded",
+    "evaluation_practice_history": "training history strictly before each student's first evaluation timestamp; evaluation responses never added"
+  },
+  "execution_seconds": 0.208,
+  "checks": {
+    "train_test_attempt_id_overlap": 0,
+    "all_evaluation_students_have_earlier_training": true,
+    "evaluation_prediction_rows_match_test_attempts": true,
+    "evaluation_probabilities_finite_and_in_range": true
+  }
+}

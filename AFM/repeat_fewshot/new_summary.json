@@ -1,0 +1,129 @@
+{
+  "analysis": "fewshot AFM leave-one-KC-out exploratory ablation",
+  "inputs": {
+    "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+    "model_name": "fewshot",
+    "q_matrix": "Q/qmat_fewshot.csv",
+    "item_metadata": "분석 데이터/문항.csv",
+    "common_item_reference_matrices": {
+      "baseline": "Q/qmat_baseline.csv",
+      "zeroshot": "Q/qmat_zeroshot.csv",
+      "fewshot": "Q/qmat_fewshot.csv",
+      "cot": "Q/qmat_cot.csv"
+    },
+    "frozen_split": "AFM/results/baseline/attempt_split.csv"
+  },
+  "counts": {
+    "common_items": 164,
+    "q_matrix_rows": 165,
+    "input_kc_columns": 48,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194,
+    "evaluation_correct": 430,
+    "evaluation_incorrect": 338,
+    "models": 49,
+    "kc_removal_models": 48,
+    "prediction_rows": 37632
+  },
+  "expected_counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194,
+    "input_kc_columns": 48,
+    "models": 49,
+    "prediction_rows": 37632
+  },
+  "original_model": {
+    "model_id": "fewshot_original",
+    "metrics": {
+      "auc": 0.7334285124535571,
+      "rmse": 0.458363367362157,
+      "logloss": 0.6092635232472378,
+      "aic": 4597.089091972013,
+      "bic": 9872.676466925634
+    },
+    "fit_details": {
+      "training_log_likelihood": -1416.5445459860066,
+      "nominal_parameter_count": 882,
+      "training_feature_dimension": 881,
+      "evaluation_feature_dimension": 881,
+      "active_kc_count_in_training": 48,
+      "inactive_kcs_retained": []
+    }
+  },
+  "afm_settings": {
+    "model": "sklearn LogisticRegression",
+    "regularization": "L2 (default)",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 300,
+    "fit_intercept": true,
+    "features": [
+      "student_id one-hot",
+      "current fewshot Q values",
+      "log1p(earlier practice count) multiplied by current Q",
+      "difficulty_label one-hot",
+      "discrimination_label one-hot"
+    ],
+    "item_attribute_features": {
+      "encoding": "one-hot categorical labels; no ordinal spacing assumed",
+      "difficulty_categories": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "discrimination_categories": [
+        "high",
+        "low",
+        "moderate",
+        "none"
+      ],
+      "feature_columns": [
+        "difficulty_easy",
+        "difficulty_hard",
+        "difficulty_medium",
+        "discrimination_high",
+        "discrimination_low",
+        "discrimination_moderate",
+        "discrimination_none"
+      ],
+      "feature_count": 7,
+      "items_with_complete_labels": 164
+    },
+    "training_practice_history": "only training responses with strictly earlier timestamps; same-time ties excluded",
+    "evaluation_practice_history": "training responses strictly before each student's first evaluation timestamp; evaluation responses never added",
+    "inactive_kc_columns": "retained in the model input; no KC columns are automatically dropped"
+  },
+  "bootstrap": {
+    "unit": "student",
+    "paired": true,
+    "confidence_level": 0.95,
+    "seed": 20261125,
+    "valid_replicates": 2000,
+    "skipped_single_class_replicates": 0,
+    "ci_method": "percentile 2.5th and 97.5th percentiles of paired delta AUC",
+    "same_student_sample_for_all_models": true,
+    "multiple_comparison_adjustment": "none; exploratory intervals"
+  },
+  "information_criteria_method": {
+    "data": "training split",
+    "caveat": "AIC/BIC are nominal-parameter-count approximations because the logistic regression is L2-regularized."
+  },
+  "execution_seconds": 8.181,
+  "checks": {
+    "split_matches_baseline_and_saved_model_split": true,
+    "train_test_attempt_id_overlap": 0,
+    "all_evaluation_students_have_earlier_training": true,
+    "each_model_predicts_every_evaluation_attempt_once": true,
+    "prediction_rows_equal_model_count_times_768": true,
+    "all_removal_models_drop_exactly_one_original_kc": true,
+    "new_original_predictions_match_saved_model": true,
+    "valid_bootstrap_replicates_equal_2000": true
+  },
+  "results_csv": "new_kc_ablation_metrics.csv",
+  "predictions_csv": "new_evaluation_predictions.csv"
+}

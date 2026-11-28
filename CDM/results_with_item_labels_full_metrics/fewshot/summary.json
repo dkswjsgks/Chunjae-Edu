@@ -1,0 +1,187 @@
+{
+  "q_matrix": "fewshot",
+  "q_matrix_path": "Q/qmat_fewshot.csv",
+  "split_path": "AFM/results/baseline/attempt_split.csv",
+  "counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194,
+    "kc_columns": 48,
+    "evaluation_correct": 430,
+    "evaluation_incorrect": 338,
+    "evaluation_unique_items": 154,
+    "evaluation_items_unseen_in_training": 0,
+    "evaluation_attempts_on_unseen_items": 0,
+    "evaluation_items_with_all_zero_kc": 5,
+    "evaluation_attempts_on_all_zero_kc_items": 22,
+    "models": 3,
+    "prediction_rows": 2304
+  },
+  "expected_counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194
+  },
+  "afm_prediction_comparison": {
+    "file_found": true,
+    "attempt_ids_match": true,
+    "y_true_match": true,
+    "path": "AFM/results/fewshot/evaluation_predictions.csv"
+  },
+  "metrics": {
+    "auc": {
+      "mean": 0.6880028439062428,
+      "std": 0.0062998837569368926
+    },
+    "rmse": {
+      "mean": 0.5093032519022623,
+      "std": 0.003058053924687968
+    },
+    "logloss": {
+      "mean": 0.7509844501813253,
+      "std": 0.008425423747659219
+    },
+    "aic": {
+      "mean": 94851.111328125,
+      "std": 26.46647701868223
+    },
+    "bic": {
+      "mean": 374720.4234302565,
+      "std": 26.46647701868223
+    }
+  },
+  "seed_metrics": [
+    {
+      "seed": 42,
+      "auc": 0.6952731526076785,
+      "rmse": 0.5059046149253845,
+      "logloss": 0.742344856262207,
+      "aic": 94863.24133300781,
+      "bic": 374732.5534351393,
+      "training_log_likelihood": -641.6206665039062,
+      "trainable_parameter_count": 46790,
+      "training_observation_count": 2926,
+      "first_epoch_train_loss": 0.6884303010658948,
+      "final_epoch_train_loss": 0.2207487882181788,
+      "execution_seconds": 5.446
+    },
+    {
+      "seed": 123,
+      "auc": 0.6845809825237374,
+      "rmse": 0.5101727247238159,
+      "logloss": 0.7514305114746094,
+      "aic": 94869.33874511719,
+      "bic": 374738.6508472487,
+      "training_log_likelihood": -644.6693725585938,
+      "trainable_parameter_count": 46790,
+      "training_observation_count": 2926,
+      "first_epoch_train_loss": 0.6901624458991577,
+      "final_epoch_train_loss": 0.22190108281125456,
+      "execution_seconds": 4.101
+    },
+    {
+      "seed": 2025,
+      "auc": 0.6841543965873126,
+      "rmse": 0.5118324160575867,
+      "logloss": 0.7591779828071594,
+      "aic": 94820.75390625,
+      "bic": 374690.0660083815,
+      "training_log_likelihood": -620.376953125,
+      "trainable_parameter_count": 46790,
+      "training_observation_count": 2926,
+      "first_epoch_train_loss": 0.6872907322885562,
+      "final_epoch_train_loss": 0.21355828317932615,
+      "execution_seconds": 2.174
+    }
+  ],
+  "neuralcdm_settings": {
+    "architecture": "student and item embeddings; MLP student mastery, item KC difficulty, and item KC discrimination; Q-masked nonlinear knowledge response; trainable categorical difficulty and discrimination label effects",
+    "item_label_source": "분석 데이터/문항.csv",
+    "difficulty_categories": [
+      "easy",
+      "hard",
+      "medium"
+    ],
+    "discrimination_categories": [
+      "high",
+      "low",
+      "moderate",
+      "none"
+    ],
+    "label_mapping_counts": {
+      "source_item_rows": 2197,
+      "source_blank_item_ids": 0,
+      "source_duplicate_item_ids": 0,
+      "source_blank_difficulty_labels": 5,
+      "source_blank_discrimination_labels": 5,
+      "qmatrix_common_items": 164,
+      "items_unmatched_in_item_csv": 0,
+      "items_with_unknown_difficulty": 0,
+      "items_with_unknown_discrimination": 0,
+      "responses_with_unknown_difficulty": 0,
+      "responses_with_unknown_discrimination": 0
+    },
+    "label_effects_initialization": "zero",
+    "information_criteria": {
+      "data_split": "train",
+      "likelihood": "final-model Bernoulli log likelihood, summed over training responses",
+      "parameter_count": "all trainable model parameters",
+      "observation_count": 2926,
+      "aic_formula": "2k - 2 log_likelihood",
+      "bic_formula": "ln(n)k - 2 log_likelihood"
+    },
+    "zero_kc_item_behavior": "Q-masked knowledge contribution is zero; learned student/item bias plus global bias still yields a probability",
+    "embedding_dim": 32,
+    "hidden_dim": 64,
+    "epochs": 100,
+    "batch_size": 256,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "gradient_clip_norm": 5.0,
+    "loss": "binary cross entropy with logits",
+    "device": "cpu",
+    "torch_version": "2.15.0",
+    "early_stopping": false,
+    "evaluation_used_for_model_selection": false,
+    "practice_count_features": false
+  },
+  "seeds": [
+    42,
+    123,
+    2025
+  ],
+  "zero_kc_probability_checks": [
+    {
+      "zero_kc_evaluation_responses": 22,
+      "zero_kc_probabilities_finite_and_in_range": true,
+      "zero_kc_probability_min": 0.38393688201904297,
+      "zero_kc_probability_max": 0.7590498924255371
+    },
+    {
+      "zero_kc_evaluation_responses": 22,
+      "zero_kc_probabilities_finite_and_in_range": true,
+      "zero_kc_probability_min": 0.3711249828338623,
+      "zero_kc_probability_max": 0.7575623393058777
+    },
+    {
+      "zero_kc_evaluation_responses": 22,
+      "zero_kc_probabilities_finite_and_in_range": true,
+      "zero_kc_probability_min": 0.37187305092811584,
+      "zero_kc_probability_max": 0.7581700086593628
+    }
+  ],
+  "execution_seconds": 11.969,
+  "checks": {
+    "split_row_count_and_ids_validated": true,
+    "train_evaluation_attempt_ids_disjoint": true,
+    "all_evaluation_attempts_predicted_once_per_seed": true,
+    "prediction_probabilities_finite_and_in_range": true,
+    "zero_kc_evaluation_responses_kept": true,
+    "afm_evaluation_ids_and_y_true_match": true
+  }
+}

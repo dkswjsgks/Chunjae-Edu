@@ -1,0 +1,111 @@
+{
+  "inputs": {
+    "history": "데이터 전처리/전처리 결과/학습자 풀이 이력_전처리.csv",
+    "q_matrix": "Q/qmat_baseline.csv",
+    "item_metadata": "분석 데이터/문항.csv",
+    "frozen_split": "AFM/results/baseline/attempt_split.csv"
+  },
+  "counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194,
+    "evaluation_correct": 430,
+    "evaluation_incorrect": 338
+  },
+  "q_features": [
+    "유리수의 덧셈과 뺄셈의 혼합계산",
+    "1. 정수와 유리수의 덧셈과 뺄셈의 혼합 계산",
+    "2. 괄호가 없는 식의 덧셈과 뺄셈",
+    "3. 어떤 수보다 ~만큼 큰 수, 작은 수",
+    "4. ㅁ 안에 알맞은 수 구하기",
+    "5. 정수와 유리수의 덧셈과 뺄셈에 대한 기타 여러 분야의 활용"
+  ],
+  "item_attribute_features": {
+    "encoding": "one-hot categorical labels; no ordinal spacing assumed",
+    "difficulty_categories": [
+      "easy",
+      "hard",
+      "medium"
+    ],
+    "discrimination_categories": [
+      "high",
+      "low",
+      "moderate",
+      "none"
+    ],
+    "feature_columns": [
+      "difficulty_easy",
+      "difficulty_hard",
+      "difficulty_medium",
+      "discrimination_high",
+      "discrimination_low",
+      "discrimination_moderate",
+      "discrimination_none"
+    ],
+    "feature_count": 7,
+    "items_with_complete_labels": 164
+  },
+  "metrics": {
+    "auc": 0.7322037979909178,
+    "rmse": 0.45703611961126084,
+    "logloss": 0.6059404977564857,
+    "aic": 4484.07199967311,
+    "bic": 9257.222481774006
+  },
+  "information_criteria_method": {
+    "data": "training split",
+    "log_likelihood": -1444.0359998365552,
+    "observations": 2926,
+    "nominal_parameter_count": 798,
+    "caveat": "AIC/BIC are nominal-count approximations because the fitted logistic regression uses L2 regularization."
+  },
+  "afm_settings": {
+    "models": 1,
+    "features": [
+      "student_id one-hot",
+      "baseline Q values",
+      "log1p(earlier practice count) multiplied by current Q",
+      "difficulty_label one-hot",
+      "discrimination_label one-hot"
+    ],
+    "regularization": "L2 (scikit-learn LogisticRegression default)",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 300,
+    "fit_intercept": true,
+    "training_practice_history": "training responses with strictly earlier timestamps only; same-time ties excluded",
+    "evaluation_practice_history": "training history strictly before each student's first evaluation timestamp; evaluation responses never added"
+  },
+  "item_attribute_coefficients": {
+    "item_attribute:difficulty_easy": 1.1258158832550287,
+    "item_attribute:difficulty_hard": -1.0419682962040262,
+    "item_attribute:difficulty_medium": -0.04310358443593135,
+    "item_attribute:discrimination_high": -0.2026032799320908,
+    "item_attribute:discrimination_low": 0.19595391430006834,
+    "item_attribute:discrimination_moderate": 0.05528761650894029,
+    "item_attribute:discrimination_none": -0.007894248261845656
+  },
+  "execution_seconds": 0.139,
+  "checks": {
+    "train_test_attempt_id_overlap": 0,
+    "all_evaluation_students_have_earlier_training": true,
+    "item_attributes_complete_for_all_common_items": true,
+    "evaluation_prediction_rows_match_test_attempts": true,
+    "evaluation_probabilities_finite_and_in_range": true
+  },
+  "previous_afm_prediction_comparison": {
+    "file_found": true,
+    "attempt_ids_match": true,
+    "y_true_match": true,
+    "path": "AFM/results/baseline/evaluation_predictions.csv"
+  },
+  "expected_counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194
+  }
+}

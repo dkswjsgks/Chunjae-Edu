@@ -1,0 +1,74 @@
+{
+  "analysis": "fewshot NeuralCDM leave-one-KC-out exploratory ablation",
+  "split_path": "AFM/results/baseline/attempt_split.csv",
+  "counts": {
+    "common_items": 164,
+    "valid_attempts": 3694,
+    "train_attempts": 2926,
+    "test_attempts": 768,
+    "test_students": 194,
+    "input_kc_columns": 48,
+    "model_variants_including_original": 49,
+    "seeded_model_runs": 147,
+    "prediction_rows": 112896
+  },
+  "original_model_metrics_mean": {
+    "auc": 0.6880028439062428,
+    "rmse": 0.5093032519022623,
+    "logloss": 0.7509844501813253,
+    "aic": 94851.111328125,
+    "bic": 374720.4234302565
+  },
+  "settings": {
+    "seeds": [
+      42,
+      123,
+      2025
+    ],
+    "epochs": 100,
+    "batch_size": 256,
+    "item_labels": [
+      "difficulty_label",
+      "discrimination_label"
+    ],
+    "label_mapping_counts": {
+      "source_item_rows": 2197,
+      "source_blank_item_ids": 0,
+      "source_duplicate_item_ids": 0,
+      "source_blank_difficulty_labels": 5,
+      "source_blank_discrimination_labels": 5,
+      "qmatrix_common_items": 164,
+      "items_unmatched_in_item_csv": 0,
+      "items_with_unknown_difficulty": 0,
+      "items_with_unknown_discrimination": 0,
+      "responses_with_unknown_difficulty": 0,
+      "responses_with_unknown_discrimination": 0
+    },
+    "each_ablation_retrained_from_scratch": true
+  },
+  "bootstrap": {
+    "unit": "student",
+    "paired": true,
+    "confidence_level": 0.95,
+    "seed": 20261125,
+    "valid_replicates": 2000,
+    "skipped_single_class_replicates": 0,
+    "ci_method": "percentile interval of seed-mean paired delta AUC",
+    "same_student_sample_for_all_models_and_seeds": true,
+    "multiple_comparison_adjustment": "none; exploratory intervals"
+  },
+  "information_criteria_method": {
+    "data": "training split",
+    "likelihood": "final-model Bernoulli log likelihood summed over training responses",
+    "parameter_count": "all trainable NeuralCDM parameters",
+    "caveat": "nominal-parameter-count approximation for a neural network"
+  },
+  "checks": {
+    "split_matches_afm_frozen_split": true,
+    "all_48_removal_models_drop_one_kc": true,
+    "all_model_seed_pairs_predict_each_evaluation_attempt_once": true,
+    "full_model_probabilities_and_metrics_match_saved_run": true,
+    "bootstrap_auc_matches_sklearn": true
+  },
+  "execution_seconds": 339.407
+}
