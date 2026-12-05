@@ -22,7 +22,7 @@
     출처는 문항_KC.csv의 source, 선지_진단.csv의 mc_source(Eedi/보충)
   - 정답 키가 확정되지 않은 문항은 뺀다.
   - steps_run을 주면 make_steps.py가 만든 풀이단계.jsonl을 읽고 풀이 호출을 하지 않는다. 문항도 그 파일에 있는 것만
-    (해설 없는 문항 포함). steps_run이 없으면 예전처럼 실행마다 해설로 풀이를 새로 만들고, 해설 없는 문항은 뺀다.
+    (해설 없는 문항 포함). 정답 불일치(solution_ok=False)와 제외(exclude) 문항은 돌리지 않는다. steps_run이 없으면 예전처럼 실행마다 해설로 풀이를 새로 만들고, 해설 없는 문항은 뺀다.
   - 풀이의 최종 답이 정답과 다르면(solution_ok=False) 그 문항의 KC·오답 진단은 채택하지 않는다(파일에는 남긴다).
 """
 
@@ -95,7 +95,8 @@ def _norm(tok):
     circled = re.search(r"[①②③④⑤]", s)
     if circled:   # "② 0"처럼 선지 번호에 값을 붙여 쓴 경우
         return circled.group()
-    s = re.sub(r"[가-힣]+", "", s).replace(" ", "")   # "B 선수" → "B"
+    stripped = re.sub(r"[가-힣]+", "", s).replace(" ", "")   # "B 선수" → "B"
+    s = stripped or s.replace(" ", "")   # 한글뿐인 답("교환법칙")은 그대로 비교한다. 지우면 모든 한글 답이 같아진다
     s = _FRAC.sub(r"(\1)/(\2)", s)
     v = mc.to_value(s)
     return v if v is not None else s.lower()
@@ -285,7 +286,8 @@ def main():
     fixed = {}
     if cfg.get("steps_run"):
         with open(HERE / "결과" / cfg["steps_run"] / "풀이단계.jsonl", encoding="utf-8") as f:
-            fixed = {r["item_id"]: r for r in map(json.loads, f) if r.get("steps")}
+            fixed = {r["item_id"]: r for r in map(json.loads, f)   # 정답 불일치·제외 문항은 돌리지 않는다
+                     if r.get("steps") and r["solution_ok"] and not r.get("exclude")}
         items = items[items.item_id.isin(set(fixed))]
     else:
         items = items[items.explanation_text.str.strip() != ""]

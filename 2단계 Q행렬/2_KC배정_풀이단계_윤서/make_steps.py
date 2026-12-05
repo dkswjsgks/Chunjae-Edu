@@ -21,6 +21,7 @@ run.py --steps-run <이 실행ID>로 주면 run.py는 풀이를 새로 만들지
     없으면 정답·해설 없이 직접 풀이(## 풀이직접) 후 정답 키와 대조한다
   - 최종 답이 정답과 다르면 다른 샘플 번호로 최대 retries번 다시 만든다. 그래도 다르면 solution_ok=False로 남기고
     검토목록에 넣는다. run.py는 solution_ok=False 문항의 KC·오답 진단을 채택하지 않는다
+  - 정답과 맞은 풀이의 단계 문장은 fix_steps.clean_text로 정리한다(해설 오타 지적·검토 의견 삭제, 평서체)
   - 정답 키가 확정되지 않은 문항(blocked_source_defect, unresolved)은 뺀다
 """
 
@@ -39,6 +40,7 @@ import data_io  # noqa: E402
 import llm_client  # noqa: E402
 import mapping_common as mc  # noqa: E402
 import settings  # noqa: E402
+from fix_steps import clean_text  # noqa: E402
 from run import CACHE_DIR, EXCLUDED_KEY_STATUS, OUTPUT_SCHEMA, _dummy_row, answer_ok  # noqa: E402
 
 CONFIG = {
@@ -48,6 +50,7 @@ CONFIG = {
     "prompt_stage": 2,
     "knowledge": settings.TARGET_KNOWLEDGE,
     "source": "auto",       # auto: 해설 있으면 해설 풀이, 없으면 직접 풀이 / direct: 모두 직접 풀이(검증용)
+    "only_missing": 0,      # 1이면 해설 없는 문항만 (시험·재생성용)
     "sample": 0,            # 0이면 전체. n이면 해설 있는 문항에서 무작위 n개 (source=direct 검증용)
     "retries": 2,           # 정답과 다를 때 다시 만드는 횟수
     "review_n": 10,         # 지식마다 검토목록에 넣을 무작위 문항 수
@@ -75,7 +78,7 @@ def solve_item(cfg, packet, direct):
 
 def main():
     cfg = data_io.parse_config(CONFIG)
-    for key in ("sample", "retries", "review_n", "seed", "limit", "workers"):
+    for key in ("only_missing", "sample", "retries", "review_n", "seed", "limit", "workers"):
         cfg[key] = int(cfg[key])
     tag = "-direct" if cfg["source"] == "direct" else ""
     run = data_io.new_run(HERE, f"2-KC3-윤서-steps{tag}-{cfg['model']}", cfg)
@@ -83,7 +86,9 @@ def main():
     items = data_io.load_items(cfg["knowledge"])
     items = items[~items.answer_key_status.isin(EXCLUDED_KEY_STATUS)]
     has_expl = items.explanation_text.str.strip() != ""
-    if cfg["sample"]:
+    if cfg["only_missing"]:
+        items = items[~has_expl]
+    elif cfg["sample"]:
         items = items[has_expl].sample(n=min(cfg["sample"], int(has_expl.sum())), random_state=cfg["seed"])
     if cfg["limit"]:
         items = items.head(cfg["limit"])
@@ -99,7 +104,8 @@ def main():
         return {"item_id": item_id, "knowledge": meta.loc[item_id, "knowledge_name"],
                 "source": "직접" if direct else "해설", "solution_ok": ok, "attempts": n,
                 "final_answer": out["final_answer"], "expected": packets[item_id]["answer_key"]["expected_vectors"],
-                "steps": out["steps"], "model": cfg["model"]}, None
+                "steps": [{**s, "text": clean_text(s["text"])} for s in out["steps"]] if ok else out["steps"],
+                "model": cfg["model"]}, None
 
     ids = [i for i in items.item_id if i in packets]
     with ThreadPoolExecutor(max_workers=cfg["workers"]) as pool:
