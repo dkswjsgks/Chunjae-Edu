@@ -5,6 +5,7 @@
 실행 (레포 루트에서):
   python "2단계 Q행렬/2_KC배정_풀이단계_윤서/run.py" --limit 10        # 시험 실행: 앞 10문항
   python "2단계 Q행렬/2_KC배정_풀이단계_윤서/run.py"
+  python "2단계 Q행렬/2_KC배정_풀이단계_윤서/run.py" --steps-run <make_steps 실행ID> --repeat 1   # 풀이 고정
 
 입력: 분석 데이터/문항.csv, 문항 입력자료(jsonl), 2단계 선지표, 외부 자료/Eedi (Number 영역)
 출력: 결과/<실행ID>/
@@ -19,7 +20,9 @@
   - 후보는 Eedi Number 영역 전체에서 검색한다(eedi_search.py). 보충목록.csv(Eedi에 없는 수 분류 KC·오개념)는
     KC: Eedi에서 "후보에 없음"인 단계만 한 번 더 고를 때 / 오개념: 처음부터 Eedi 후보와 함께 보여준다.
     출처는 문항_KC.csv의 source, 선지_진단.csv의 mc_source(Eedi/보충)
-  - 해설이 없는 문항, 정답 키가 확정되지 않은 문항은 뺀다.
+  - 정답 키가 확정되지 않은 문항은 뺀다.
+  - steps_run을 주면 make_steps.py가 만든 풀이단계.jsonl을 읽고 풀이 호출을 하지 않는다. 문항도 그 파일에 있는 것만
+    (해설 없는 문항 포함). steps_run이 없으면 예전처럼 실행마다 해설로 풀이를 새로 만들고, 해설 없는 문항은 뺀다.
   - 풀이의 최종 답이 정답과 다르면(solution_ok=False) 그 문항의 KC·오답 진단은 채택하지 않는다(파일에는 남긴다).
 """
 
@@ -53,7 +56,8 @@ CONFIG = {
     "mc_k": 20,                          # 오답마다 보여줄 오개념 후보 수 (질의 3개 검색 결과를 합친 뒤)
     "version": "v2",                     # 실행 ID에 붙는 판 이름. v2: 질의 3개 검색 + 비슷한 후보 중 고르는 기준
     "option_table_run": None,            # 1_build_option_table 실행 ID (None이면 최신)
-    "knowledge": settings.FIRST_EXPERIMENT_KNOWLEDGE,
+    "steps_run": None,                   # make_steps.py 실행 ID. 주면 그 풀이 단계를 쓴다(풀이 고정)
+    "knowledge": settings.TARGET_KNOWLEDGE,
     "supplement": 1,                     # 1이면 Eedi에서 "후보에 없음"일 때 보충목록.csv로 한 번 더 고른다
     "repeat": 0,                         # 반복 실행 번호. 0이 기본, 1·2·…로 주면 같은 설정을 캐시 없이 새로 호출한다(안정성 측정)
     "limit": 0,                          # 0이면 전체. 시험 실행용으로 앞에서부터 n문항만
@@ -156,18 +160,21 @@ def _cand_lines(cands):
     return "\n".join(f"{c['id']} | {c['name_en']} | {c['name_ko']}" for c in cands)
 
 
-def run_item(cfg, packet, wrong_rows):
+def run_item(cfg, packet, wrong_rows, fixed=None):
     item_id = packet["item_id"]
     base = mc.item_vars(packet, wrong_rows[0] if wrong_rows else _dummy_row())
     v = {k: base[k] for k in ("question", "options", "answer", "explanation")}
     out = {"solve": None, "kc_rows": [], "diag_rows": [], "cand_rows": []}
 
-    solve = _chat(cfg, "user", "solve", **v)
+    if fixed:   # make_steps.py가 만든 풀이 (정답 대조도 그때 한 결과)
+        solve, ok = fixed, bool(fixed["solution_ok"])
+    else:
+        solve = _chat(cfg, "user", "solve", **v)
+        ok = answer_ok(solve["final_answer"], packet["answer_key"])
     steps = solve["steps"]
-    ok = answer_ok(solve["final_answer"], packet["answer_key"])
     out["solve"] = {"item_id": item_id, "solution_ok": ok, "final_answer": json.dumps(solve["final_answer"], ensure_ascii=False),
                     "expected": json.dumps(packet["answer_key"]["expected_vectors"], ensure_ascii=False),
-                    "n_steps": len(steps)}
+                    "n_steps": len(steps), "source": fixed.get("source", "") if fixed else "해설"}
 
     # 단계마다 KC 검색 → 선택
     found = {i: _multi_search("kc", [s["skill_en"]] + s.get("skill_en_alt", []), cfg["kc_k"])
@@ -271,21 +278,31 @@ def main():
     for key in ("limit", "workers", "supplement", "repeat"):
         cfg[key] = int(cfg[key])
     rep = f"-r{cfg['repeat']}" if cfg["repeat"] else ""
-    run = data_io.new_run(HERE, f"2-KC3-윤서-{cfg['version']}-{cfg['model']}-p{cfg['prompt_stage']}{rep}", cfg)
+    fs = "-fs" if cfg.get("steps_run") else ""
+    run = data_io.new_run(HERE, f"2-KC3-윤서-{cfg['version']}{fs}-{cfg['model']}-p{cfg['prompt_stage']}{rep}", cfg)
     items = data_io.load_items(cfg["knowledge"])
-    items = items[~items.answer_key_status.isin(EXCLUDED_KEY_STATUS) & (items.explanation_text.str.strip() != "")]
+    items = items[~items.answer_key_status.isin(EXCLUDED_KEY_STATUS)]
+    fixed = {}
+    if cfg.get("steps_run"):
+        with open(HERE / "결과" / cfg["steps_run"] / "풀이단계.jsonl", encoding="utf-8") as f:
+            fixed = {r["item_id"]: r for r in map(json.loads, f) if r.get("steps")}
+        items = items[items.item_id.isin(set(fixed))]
+    else:
+        items = items[items.explanation_text.str.strip() != ""]
     if cfg["limit"]:
         items = items.head(cfg["limit"])
     packets = data_io.load_item_packets(set(items.item_id))
     opt_dir = (paths.STAGE2 / "결과" / cfg["option_table_run"] if cfg.get("option_table_run")
                else data_io.latest_run(paths.STAGE2, "2-1-선지표"))
     options = data_io._csv(opt_dir / "선지표.csv")
+    cfg["option_table_run"] = opt_dir.name   # 실제로 쓴 선지표를 기록한다(vote.py가 같은 선지표를 쓴다)
+    (run.dir / "config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     options = options[(options.excluded == "0") & (options.option_type != "기타") & options.item_id.isin(set(items.item_id))]
     wrong = {i: list(g.itertuples()) for i, g in options[options.is_correct == "0"].groupby("item_id")}
 
     def one(item_id):
         try:
-            return run_item(cfg, packets[item_id], wrong.get(item_id, [])), None
+            return run_item(cfg, packets[item_id], wrong.get(item_id, []), fixed.get(item_id)), None
         except Exception as e:  # 한 문항이 실패해도 나머지는 계속한다. 다시 실행하면 캐시된 호출은 건너뛴다
             return None, {"item_id": item_id, "error": f"{type(e).__name__}: {e}"}
 
@@ -317,7 +334,7 @@ def main():
         "mc_source": okd[okd.misconception_ids != ""].mc_source.value_counts().to_dict() if len(okd) else {},
     }
     print(json.dumps(metrics, ensure_ascii=False, indent=1))
-    data_io.finish_run(run, metrics, note=f"KC배정 3번 풀이단계(윤서) {cfg['model']}")
+    data_io.finish_run(run, metrics, note=f"KC배정 3번 풀이단계(윤서) {cfg['model']}" + (f" 풀이고정 {cfg['steps_run']}" if fs else ""))
 
 
 if __name__ == "__main__":
