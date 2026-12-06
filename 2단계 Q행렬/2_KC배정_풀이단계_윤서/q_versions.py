@@ -16,6 +16,8 @@
                   확신도 변형. 오개념 열은 오개념선택 확신도(mc_confidence)가 그 등급 이상인 실행의 표만 센다
                   (v1·v3은 그래도 과반이면 유지, 아니면 0/빈칸. v2는 그 표의 비율). KC 열과 행·열 모양은 그대로
                   → 버전 3개 × 확신도 3개(전부·Medium 이상·High만) = 후보 Q행렬 9개
+  후보에없음_선지.csv  B(보충 사전)용. 다수결 이유가 "후보에 없음"인 오답 선지. 지식별, 고른 학생 많은 순.
+                  runs_error_ko = 실행 3회의 오답 원인 추정 (보충 오개념 이름을 정할 때 쓴다). 문항 원문은 넣지 않는다
 
 값 정하는 규칙
   정답 선지   v1·v3: 문항의 다수결 KC = 1.  v2: 실행마다 문항에 붙은 KC(단계 전체)의 비율
@@ -147,8 +149,23 @@ def main():
         c3.to_csv(vote_dir / f"Q_v3_세값_conf-{level}.csv", encoding="utf-8-sig")
         conf_info[level] = int((c1[mc_cols] == 1).values.sum())
 
+    # ── B(보충 사전)용: 후보에 맞는 오개념이 없어 비어 버린 오답 선지
+    cfg = json.loads((vote_dir / "config.json").read_text(encoding="utf-8"))
+    vd = vdiag.reset_index()
+    missing = vd[vd.none_reason == "후보에 없음"]
+    if cfg.get("steps_run"):
+        know = _csv(HERE / "결과" / cfg["steps_run"] / "풀이검사.csv")[["item_id", "knowledge"]]
+        missing = missing.merge(know, on="item_id", how="left")
+    else:
+        missing = missing.assign(knowledge="")
+    missing = missing.assign(n_chosen=pd.to_numeric(missing.n_chosen, errors="coerce")).sort_values(
+        ["knowledge", "n_chosen"], ascending=[True, False])
+    missing[["option_row_id", "knowledge", "item_id", "option_value", "n_chosen", "diverge_step", "kc_error",
+             "runs_misconception", "runs_error_ko"]].to_csv(vote_dir / "후보에없음_선지.csv", index=False, encoding="utf-8-sig")
+
     attr = [c for c in q3.columns]
     print(json.dumps({
+        "missing_options": len(missing),
         "mc_ones_by_conf": {"all": int((q1[mc_cols] == 1).values.sum()), **conf_info},
         "rows": len(rows), "correct_rows": len(correct), "attributes": len(attr),
         "v1_ones": int(q1.values.sum()),
