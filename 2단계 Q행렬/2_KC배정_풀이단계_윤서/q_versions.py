@@ -12,6 +12,10 @@
   Q_v2_확률.csv   그 선지에 그 KC·오개념을 붙인 실행의 비율 (3회면 0, 0.33, 0.67, 1)
                   "해당없음" 열 = 오답 선지에서 오개념을 하나도 안 고른 실행의 비율 (3_버전2_확률의 none_prob 자리)
   Q_v3_세값.csv   1 = 이 선지를 고르려면 있어야 함 / 0 = 없어야 함 / 빈칸 = 무관 (DiBello 외 2015)
+  Q_v*_conf-Medium.csv, Q_v*_conf-High.csv
+                  확신도 변형. 오개념 열은 오개념선택 확신도(mc_confidence)가 그 등급 이상인 실행의 표만 센다
+                  (v1·v3은 그래도 과반이면 유지, 아니면 0/빈칸. v2는 그 표의 비율). KC 열과 행·열 모양은 그대로
+                  → 버전 3개 × 확신도 3개(전부·Medium 이상·High만) = 후보 Q행렬 9개
 
 값 정하는 규칙
   정답 선지   v1·v3: 문항의 다수결 KC = 1.  v2: 실행마다 문항에 붙은 KC(단계 전체)의 비율
@@ -32,6 +36,9 @@ HERE = Path(__file__).resolve().parent
 import pandas as pd  # noqa: E402
 
 from vote import DROP_KC, _ids  # noqa: E402
+
+CONFIDENCE = ["Low", "Medium", "High"]
+CONF_LEVELS = ["Medium", "High"]   # 확신도 변형을 만들 기준 (그 등급 이상만 센다)
 
 
 def _csv(path):
@@ -109,8 +116,40 @@ def main():
     q2.to_csv(vote_dir / "Q_v2_확률.csv", encoding="utf-8-sig")
     q3.to_csv(vote_dir / "Q_v3_세값.csv", encoding="utf-8-sig")
 
+    # ── 확신도 변형: 오개념 표는 확신도가 level 이상인 실행의 표만 센다. KC 열은 그대로 (3_버전2_확률의 Q_conf-와 같은 방식)
+    need = len(runs) // 2 + 1
+    mc_cols = [c for c in q3.columns if not c.startswith("KC")]
+    conf_info = {}
+    for level in CONF_LEVELS:
+        keep = CONFIDENCE.index(level)
+        conf_votes = {}
+        for run_id in runs:
+            diag = _csv(HERE / "결과" / run_id / "선지_진단.csv").set_index("option_row_id")
+            for o in rows:
+                if o in correct or o not in diag.index:
+                    continue
+                x = diag.loc[o]
+                if x.mc_confidence in CONFIDENCE and CONFIDENCE.index(x.mc_confidence) >= keep:
+                    for m in _ids(x.misconception_ids):
+                        conf_votes[(o, m)] = conf_votes.get((o, m), 0) + 1
+        c1, c2, c3 = q1.copy(), q2.copy(), q3.copy()
+        c2[mc_cols] = 0.0
+        for (o, m), n in conf_votes.items():
+            if m in c2.columns:
+                c2.loc[o, m] = round(n / n_runs[o], 2)
+        ones = c1[mc_cols].stack()
+        for o, m in ones[ones == 1].index:
+            if conf_votes.get((o, m), 0) < need:
+                c1.loc[o, m] = 0
+                c3.loc[o, m] = ""
+        c1.to_csv(vote_dir / f"Q_v1_이진_conf-{level}.csv", encoding="utf-8-sig")
+        c2.to_csv(vote_dir / f"Q_v2_확률_conf-{level}.csv", encoding="utf-8-sig")
+        c3.to_csv(vote_dir / f"Q_v3_세값_conf-{level}.csv", encoding="utf-8-sig")
+        conf_info[level] = int((c1[mc_cols] == 1).values.sum())
+
     attr = [c for c in q3.columns]
     print(json.dumps({
+        "mc_ones_by_conf": {"all": int((q1[mc_cols] == 1).values.sum()), **conf_info},
         "rows": len(rows), "correct_rows": len(correct), "attributes": len(attr),
         "v1_ones": int(q1.values.sum()),
         "v2_nonzero": int((q2[attr] > 0).values.sum()),
