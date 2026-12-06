@@ -1,0 +1,21 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "prompt_file": "prompt.md",
+  "prompt_stage": 2,
+  "knowledge": [
+    "유리수의 덧셈과 뺄셈의 혼합계산",
+    "정수와 유리수의 대소 관계",
+    "정수와 유리수의 덧셈",
+    "정수와 유리수의 뺄셈",
+    "정수와 유리수의 대소 관계의 활용"
+  ],
+  "source": "auto",
+  "only_missing": 0,
+  "sample": 0,
+  "retries": 2,
+  "review_n": 10,
+  "seed": 0,
+  "limit": 0,
+  "workers": 8
+}

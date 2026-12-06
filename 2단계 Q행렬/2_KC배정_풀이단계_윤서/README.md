@@ -57,6 +57,7 @@ python "2단계 Q행렬/2_KC배정_풀이단계_윤서/run.py"
 [한 번]   make_steps.py   해설 → 풀이 단계 → 정답 대조 → 풀이단계.jsonl
 [3회]     run.py --steps-run <ID> --repeat 0/1/2   KC 선택 → 오답 진단 → 오개념 선택
 [마지막]  vote.py <실행ID 3개>   단계별 KC 다수결, 어긋난 단계 다수결
+[덧붙임]  q_versions.py <vote 실행ID>   Q행렬 세 버전(이진·확률·세값). LLM 호출 없음
 ```
 
 - 범위: 5개 지식(`settings.TARGET_KNOWLEDGE`), 정답 키가 확정된 523문항(해설 있음 474, 없음 49), 오답 선지 1,668개. 선지표는 `2-1-선지표-20261205-01`(5개 지식). 기존 2개 지식 행은 이전 선지표와 같다.
@@ -73,7 +74,14 @@ python "2단계 Q행렬/2_KC배정_풀이단계_윤서/run.py" --steps-run <step
 python "2단계 Q행렬/2_KC배정_풀이단계_윤서/run.py" --steps-run <steps 실행ID> --repeat 1
 python "2단계 Q행렬/2_KC배정_풀이단계_윤서/run.py" --steps-run <steps 실행ID> --repeat 2
 python "2단계 Q행렬/2_KC배정_풀이단계_윤서/vote.py" <실행ID> <실행ID> <실행ID>
+python "2단계 Q행렬/2_KC배정_풀이단계_윤서/q_versions.py" <vote 실행ID>
 ```
+
+`q_versions.py`는 vote 폴더에 `Q_v1_이진.csv`, `Q_v2_확률.csv`, `Q_v3_세값.csv`를 덧붙인다. `3_버전1~3` 폴더의 Q행렬과 같은 모양(행 = 선지, 열 = KC 다음 오개념)이다.
+- v1: 다수결로 채택 = 1 (`Q_선지.csv`와 같은 값)
+- v2: 그 선지에 그 KC·오개념을 붙인 실행의 비율(3회면 0.33/0.67/1). `해당없음` 열 = 오개념을 안 고른 실행의 비율
+- v3: 바르게 쓴 KC·채택 오개념 = 1, 어긋난 단계의 KC = 0(앞 단계에서 바르게 쓴 KC는 1 유지), 나머지 빈칸 = 무관
+- v1과 v2(0.67 이상)는 KC 칸 38개만 다르다. v1은 단계별 다수결 KC로, v2는 실행마다 그 실행의 어긋난 단계 기준으로 세기 때문이다.
 
 `run.py`의 모델은 `--model`로 바꾼다(기본 gpt-6-luna). 3회 실행은 같은 모델로 돌린다.
 

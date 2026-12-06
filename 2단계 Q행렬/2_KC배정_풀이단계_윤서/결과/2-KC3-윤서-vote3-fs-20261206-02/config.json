@@ -1,0 +1,17 @@
+{
+  "runs": [
+    "2-KC3-윤서-v2-fs-gpt-6-luna-p2-20261205-03",
+    "2-KC3-윤서-v2-fs-gpt-6-luna-p2-r1-20261206-01",
+    "2-KC3-윤서-v2-fs-gpt-6-luna-p2-r2-20261206-01"
+  ],
+  "need": 2,
+  "drop_kc": [
+    "KC-N006",
+    "KC-N008",
+    "KC-N014",
+    "KC-N015",
+    "KC-N016"
+  ],
+  "steps_run": "2-KC3-윤서-steps-gpt-6.1-terra-20261205-03",
+  "option_table_run": "2-1-선지표-20261205-01"
+}
