@@ -1,0 +1,18 @@
+﻿kind,id,name_ko,name_en
+kc,KC-N002,자연수·정수·유리수의 뜻과 포함 관계를 알고 수를 양의 정수·음의 정수·0·정수가 아닌 유리수로 분류하기,"Classify numbers as positive integers, negative integers, zero or non-integer rational numbers, using the inclusion of natural numbers, integers and rational numbers"
+kc,KC-N011,서로 다른 두 유리수 사이에는 유리수가 무수히 많음을 이해하기,Understand that there are infinitely many rational numbers between any two different rational numbers
+kc,KC-N012,"정수를 분모가 1인 분수나 주어진 분모의 분수로 나타내고, 약분하면 정수가 되는 분수를 정수로 나타내기","Write an integer as a fraction, and recognise a fraction that simplifies to a whole number as an integer"
+mc,MC-N01,0을 자연수로 생각함,Believes zero is a natural number
+mc,MC-N02,0은 정수가 아니라고 생각함 (정수 = 양의 정수 + 음의 정수),Believes zero is not an integer
+mc,MC-N03,0은 유리수가 아니라고 생각함 (유리수 = 양수 + 음수),Believes zero is not a rational number
+mc,MC-N04,0을 음수로 분류함,Classifies zero as a negative number
+mc,MC-N05,음수면 소수·분수도 음의 정수라고 생각함,"Believes any negative number, including decimals and fractions, is a negative integer"
+mc,MC-N06,분수 꼴로 쓰인 수는 약분해서 정수가 되어도 정수가 아니라고 생각함,Does not recognise a fraction that simplifies to a whole number as an integer
+mc,MC-N07,수의 포함 관계를 모름 (자연수 ⊂ 정수 ⊂ 유리수),Does not understand that natural numbers are integers and integers are rational numbers
+mc,MC-N08,두 유리수 사이의 유리수가 유한하다고 생각함,Believes there are finitely many rational numbers between two rational numbers
+kc,KC-N017,정수에는 가장 작은 수가 없음을 판단하기,Recognise that the integers have no least element because subtracting one from any integer gives a smaller integer.
+mc,MC-N09,‘양수가 아니다’를 음수만 뜻한다고 생각함,Interprets 'not positive' as strictly negative and excludes zero.
+mc,MC-N10,‘작지 않다’에서 부정을 놓쳐 ‘작다’로 해석함,Drops the negation in 'not less than' and reads it as 'less than'.
+mc,MC-N11,같은 부호의 두 수에 역수를 취해도 순서가 유지된다고 생각함,Believes taking reciprocals preserves the order of two nonzero numbers with the same sign.
+mc,MC-N12,덧셈의 묶음만 바꾸는 결합법칙을 분배법칙으로 판단함,Mistakes regrouping addends under the associative law of addition for the distributive law.
+mc,MC-N13,절댓값을 비교할 때 0을 대상에서 제외함,"Excludes zero when comparing absolute values, treating absolute value as strictly positive."
