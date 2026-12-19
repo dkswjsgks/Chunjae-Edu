@@ -1,0 +1,236 @@
+## 예시
+
+## Example 1: 40770441
+
+```text
+[문항]
+-1+2-3+4-5+…-49+50을 계산하여라.
+
+[선지]
+없음
+
+[정답]
+25
+
+[해설]
+(-1+2)+(-3+4)+…+(-49+50)=1+1+…+1=25
+
+[출력]
+{
+  "steps": [
+    {
+      "text": "이웃한 두 수씩 묶어 계산하면 (-1+2)=1, (-3+4)=1, …, (-49+50)=1이다.",
+      "skill_en": "Add pairs of integers with different signs",
+      "skill_en_alt": [
+        "Combine pairs of integers having opposite signs",
+        "Add integer pairs with unlike signs"
+      ]
+    },
+    {
+      "text": "1부터 50까지의 수를 두 개씩 묶으면 25쌍이다.",
+      "skill_en": "Count pairs of consecutive integers in a sequence",
+      "skill_en_alt": [
+        "Determine the number of consecutive integer pairs",
+        "Count pairs in a sequence of integers"
+      ]
+    },
+    {
+      "text": "따라서 1이 25개이므로 1에 25를 곱하면 합은 25이다.",
+      "skill_en": "Multiply a positive integer by the number of repeated terms",
+      "skill_en_alt": [
+        "Find the sum by multiplying a repeated positive integer by its count",
+        "Calculate the total of repeated positive terms by multiplication"
+      ]
+    }
+  ],
+  "final_answer": ["25"]
+}
+```
+
+## Example 2: 40770427
+
+```text
+[문항]
+-25+3-10을 계산하면?
+
+[선지]
+① -32  ② -12  ③ -1  ④ 8  ⑤ 18
+
+[정답]
+①
+
+[해설]
+-25+3-10=-22-10=-32
+
+[출력]
+{
+  "steps": [
+    {
+      "text": "-25에 3을 더하면 -22이다.",
+      "skill_en": "Add a positive integer to a negative integer",
+      "skill_en_alt": [
+        "Add an integer with a different sign",
+        "Combine a negative integer with a positive integer"
+      ]
+    },
+    {
+      "text": "-22에서 10을 빼면 -32이다.",
+      "skill_en": "Subtract a positive integer from a negative integer",
+      "skill_en_alt": [
+        "Subtract a positive number from a negative number",
+        "Take a positive integer away from a negative integer"
+      ]
+    }
+  ],
+  "final_answer": ["①"]
+}
+```
+
+## Example 3: 40769391
+
+```text
+[문항]
+두 유리수 -12/5와 1/3 사이에 있는 정수를 모두 구하여라. (작은 수부터 순서대로 쓰시오.)
+( ), ( ), ( )
+
+[선지]
+없음
+
+[정답]
+-2, -1, 0
+
+[해설]
+-12/5=-2 2/5이므로
+-12/5와 1/3 사이에 있는 정수는 -2, -1, 0이다.
+
+[출력]
+{
+  "steps": [
+    {
+      "text": "가분수 -12/5를 대분수로 나타내면 -2와 2/5이다.",
+      "skill_en": "Convert a negative improper fraction to a mixed number",
+      "skill_en_alt": [
+        "Rewrite a negative improper fraction as a mixed number",
+        "Express a negative improper fraction in mixed-number form"
+      ]
+    },
+    {
+      "text": "‘-2와 2/5보다 크고 1/3보다 작다’라는 조건을 부등식 -2 2/5<x<1/3으로 나타낸다.",
+      "skill_en": "Translate a verbal condition into a compound inequality",
+      "skill_en_alt": [
+        "Represent a verbal condition with a compound inequality",
+        "Write a compound inequality from a number condition"
+      ]
+    },
+    {
+      "text": "-2와 2/5부터 1/3 사이에 있는 정수를 작은 수부터 쓰면 -2, -1, 0이다.",
+      "skill_en": "Find and order integers between a negative mixed number and a positive fraction",
+      "skill_en_alt": [
+        "Identify integers between a negative mixed number and a positive fraction",
+        "Order integers within a rational-number interval"
+      ]
+    }
+  ],
+  "final_answer": ["-2", "-1", "0"]
+}
+```
+
+## Example 4: 40769440
+
+```text
+[문항]
+두 유리수 -5/2와 4/3 사이에 있는 정수의 개수는 모두 몇 개인가?
+
+[선지]
+① 1개  ② 2개  ③ 3개  ④ 4개  ⑤ 5개
+
+[정답]
+④
+
+[해설]
+-5/2=-2.5, 4/3=1.333…이므로 -5/2와 4/3 사이에 있는 정수는 -2, -1, 0, 1의 4개이다.
+
+[출력]
+{
+  "steps": [
+    {
+      "text": "두 분수를 소수로 나타내면 -5/2=-2.5, 4/3=1.333…이다.",
+      "skill_en": "Convert fractions to decimals",
+      "skill_en_alt": [
+        "Change fractions into decimal numbers",
+        "Express fractions as decimals"
+      ]
+    },
+    {
+      "text": "‘-2.5보다 크고 1.333…보다 작다’라는 조건을 부등식 -2.5<x<1.333…로 나타낸다.",
+      "skill_en": "Translate a verbal condition into a compound inequality",
+      "skill_en_alt": [
+        "Represent a verbal condition with a compound inequality",
+        "Write a compound inequality from a number condition"
+      ]
+    },
+    {
+      "text": "부등식 -2.5<x<1.333…을 만족하는 정수는 -2, -1, 0, 1이다.",
+      "skill_en": "List integers that satisfy a compound inequality",
+      "skill_en_alt": [
+        "Identify the integers satisfying both inequality bounds",
+        "Find all integers that satisfy a compound inequality"
+      ]
+    },
+    {
+      "text": "나열한 정수를 세면 모두 4개이다.",
+      "skill_en": "Count the integers in a list",
+      "skill_en_alt": [
+        "Determine how many integers are listed",
+        "Find the number of integers in a list"
+      ]
+    }
+  ],
+  "final_answer": ["④"]
+}
+```
+
+## Example 5: 40769390
+
+```text
+[문항]
+x가 -3보다 작지 않고 2 미만인 정수일 때, 다음 중 x의 값이 될 수 없는 것은?
+
+[선지]
+① -3  ② -2  ③ 0  ④ 1  ⑤ 2
+
+[정답]
+⑤
+
+[해설]
+x가 -3보다 작지 않고 2 미만인 정수이므로 -3≤x<2
+따라서 정수 x의 값은 -3, -2, -1, 0, 1이다.
+
+[출력]
+{
+  "steps": [
+    {
+      "text": "‘-3보다 작지 않고 2 미만’이라는 조건을 부등식 -3≤x<2로 나타낸다.",
+      "skill_en": "Translate a verbal condition into a compound inequality",
+      "skill_en_alt": [
+        "Represent a verbal condition with a compound inequality",
+        "Write a compound inequality from a number condition"
+      ]
+    },
+    {
+      "text": "이 부등식을 만족하는 정수 x를 나열하면 -3, -2, -1, 0, 1이다.",
+      "skill_en": "List integers that satisfy a compound inequality",
+      "skill_en_alt": [
+        "Find integers satisfying a compound inequality",
+        "Identify integers within a compound inequality"
+      ]
+    },
+    {
+      "text": "선지 중 나열한 정수에 없는 것은 2이므로 정답은 ⑤이다.",
+      "skill_en": "",
+      "skill_en_alt": []
+    }
+  ],
+  "final_answer": ["⑤"]
+}
+```
