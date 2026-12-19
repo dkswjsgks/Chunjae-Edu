@@ -35,7 +35,7 @@ import pandas as pd  # noqa: E402
 import data_io  # noqa: E402
 import paths  # noqa: E402
 
-DROP_KC = {"KC-N006", "KC-N008", "KC-N014", "KC-N015", "KC-N016"}
+DROP_KC = {"KC-N006", "KC-N014", "KC-N015", "KC-N016"}   # KC-N008은 B 보충(12/9)에서 다시 씀
 
 
 def _ids(x):
