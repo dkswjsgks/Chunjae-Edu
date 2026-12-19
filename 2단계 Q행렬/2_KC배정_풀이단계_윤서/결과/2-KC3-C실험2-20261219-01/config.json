@@ -1,0 +1,5 @@
+{
+  "c_dir": "C:\\Users\\이윤서\\Documents\\YONSEI\\DSL\\26-2\\기업연계\\Chunjae-Edu\\2단계 Q행렬\\c-prompt\\결과",
+  "thresholds": "0.7,0.8,0.9",
+  "source": "c-prompt 결과/C-results + 판정LLM_502문항_쌍별일치도"
+}
